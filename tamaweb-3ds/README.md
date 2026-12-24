@@ -19,7 +19,8 @@ Needs MSYS2 (mingw64 gcc, python) with devkitPro (3ds-dev, 3ds-curl, 3ds-mbedtls
 - The pet screen fills the height of the touch screen (240x240). The shell keeps its original proportions
   around it, so only the strips beside the game are visible; its logo and buttons fall outside the screen.
   The top screen shows the backdrop.
-- The author's usage analytics and automatic error reports are off. The online hub and feedback form still use the author's server.
+- The author's usage analytics and automatic error reports are off. The online hub still uses the author's server.
+- "Send feedback" shows a QR code and link to this project's GitHub Issues page instead of the author's form.
 - No vibration, system notifications or copying images to the clipboard.
 - Sounds played at another speed also change pitch.
 - The console clock is used as is, with no time zone.

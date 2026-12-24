@@ -10,6 +10,8 @@ def speedups(name, src):
             old = b'object.%s?.toString().indexOf("%%") >= 0' % v
             if old not in src: print("note: Drawer.js changed upstream, speedup not applied")
             src = src.replace(old, b'typeof object.%s === "string" && object.%s.indexOf("%%") >= 0' % (v, v))
+        src, k = re.subn(rb"objects = objects\s*\.filter\(Boolean\)\s*\.sort\(this\.compareRenderOrder\);", b"objects = objects.filter(Boolean); objects = this.sorted ? this.sorted(objects) : objects.sort(this.compareRenderOrder);", src)
+        if not k: print("note: Drawer.js changed upstream, sort speedup not applied")
     return src
 html = (up / "index.html").read_text(encoding="utf8")
 scripts = re.findall(r'<script(?: defer)? src="((?:src|resources)/[^"]+)"', html)
