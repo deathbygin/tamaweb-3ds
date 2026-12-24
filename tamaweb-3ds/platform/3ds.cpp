@@ -19,6 +19,17 @@
 #endif
 #define F(n) static JSValue n(JSContext* c, JSValueConst, int ac, JSValueConst* a)
 u32 __stacksize__ = 768 * 1024; u32 __ctru_linear_heap_size = 14 * 1024 * 1024;
+// Replaces libctru's version, which gives the heap everything that is left. On a New 3DS (124 MB) that is more than the 96 MB the
+// heap's address range (OS_HEAP_AREA) holds: the console refuses it and the app stops before main. Emulators do not check this.
+#define HEAP_MAX (64u * 1024 * 1024)
+static_assert(HEAP_MAX <= OS_HEAP_AREA_END - OS_HEAP_AREA_BEGIN, "heap does not fit its address range");
+static u32 heapGot = 0;
+extern "C" { extern char *fake_heap_start, *fake_heap_end; extern u32 __ctru_heap, __ctru_heap_size, __ctru_linear_heap; void mappableInit(u32, u32);
+void __system_allocateHeaps(void) { Handle rl; s64 lim = 0, cur = 0; ResourceLimitType t = RESLIMIT_COMMIT; if (R_FAILED(svcGetResourceLimit(&rl, CUR_PROCESS_HANDLE))) svcBreak(USERBREAK_PANIC); svcGetResourceLimitLimitValues(&lim, rl, &t, 1); svcGetResourceLimitCurrentValues(&cur, rl, &t, 1); svcCloseHandle(rl);
+  u32 left = (u32)(lim - cur) & ~0xFFFu; if (left <= __ctru_linear_heap_size) svcBreak(USERBREAK_PANIC); u32 size = left - __ctru_linear_heap_size; if (size > HEAP_MAX) size = HEAP_MAX; __ctru_heap_size = heapGot = size;
+  if (R_FAILED(svcControlMemory(&__ctru_heap, OS_HEAP_AREA_BEGIN, 0, size, MEMOP_ALLOC, (MemPerm)(MEMPERM_READ | MEMPERM_WRITE)))) svcBreak(USERBREAK_PANIC);
+  if (R_FAILED(svcControlMemory(&__ctru_linear_heap, 0, 0, __ctru_linear_heap_size, MEMOP_ALLOC_LINEAR, (MemPerm)(MEMPERM_READ | MEMPERM_WRITE)))) svcBreak(USERBREAK_PANIC);
+  mappableInit(OS_MAP_AREA_BEGIN, OS_MAP_AREA_END); fake_heap_start = (char*)__ctru_heap; fake_heap_end = fake_heap_start + size; } }
 #define ROOT "sdmc:/3ds/Tamaweb/"
 #define UA "Tamaweb-3DS"
 static u64 t0; double nowMs() { return (double)(svcGetSystemTick() - t0) / CPU_TICKS_PER_MSEC; }
@@ -114,7 +125,7 @@ int main() {
   LightLock_Init(&svLock); LightEvent_Init(&svEv, RESET_ONESHOT); LightEvent_Init(&svIdle, RESET_ONESHOT); svThread = threadCreate(saver, nullptr, 16384, 0x3b, -2, false); LightLock_Init(&auLock); LightEvent_Init(&auEv, RESET_ONESHOT); LightLock_Init(&cmLock); LightLock_Init(&ntLock); LightEvent_Init(&ntEv, RESET_ONESHOT);
   Result nr = ndspInit(); if (R_SUCCEEDED(nr)) { auMem = (s16*)linearAlloc(NV * 3 * PER * 2 * 2); auOn = auMem != nullptr; ndspSetOutputMode(NDSP_OUTPUT_STEREO); if (auOn) auThread = threadCreate(audio, nullptr, 16384, 0x20, -2, false); } else logLine("no sound: DSP firmware missing (sdmc:/3ds/dspfirm.cdc)");
   plat.readFile = [](const string& p, bool& ok) { string s; ok = slurp(p.compare(0, 6, "romfs:") == 0 || p.compare(0, 5, "sdmc:") == 0 ? p : "romfs:/" + p, s); return s; }; plat.log = logLine;
-  compositing = true; bool n3 = false; APT_CheckNew3DS(&n3); imageCacheLimit(n3 ? 20u << 20 : 9u << 20); EngineConfig cfg; cfg.data = "romfs:/"; cfg.bytecode = true; cfg.network = true; bool ok = engineInit(cfg); logf("start %s in %.0f ms, new3ds %d, linear free %lu", ok ? "ok" : "FAILED", nowMs(), n3, (unsigned long)linearSpaceFree());
+  compositing = true; bool n3 = false; APT_CheckNew3DS(&n3); imageCacheLimit(n3 ? 20u << 20 : 9u << 20); EngineConfig cfg; cfg.data = "romfs:/"; cfg.bytecode = true; cfg.network = true; bool ok = engineInit(cfg); logf("start %s in %.0f ms, new3ds %d, linear free %lu, heap %lu KB at %08lx", ok ? "ok" : "FAILED", nowMs(), n3, (unsigned long)linearSpaceFree(), (unsigned long)heapGot >> 10, (unsigned long)__ctru_heap);
   bool touching = false; float lx = 0, ly = 0; double sj = 0, ss = 0, sl = 0, sp = 0, tf = nowMs(), sc3 = 0; int nf = 0; bool stats = true;
   while (aptMainLoop()) { hidScanInput(); u32 dn = hidKeysDown(), h = hidKeysHeld(); if (dn & KEY_START) break; padMask = (h & KEY_A ? 1 : 0) | (h & KEY_B ? 2 : 0) | (h & (KEY_X | KEY_R | KEY_DRIGHT) ? 4 : 0); if (dn & KEY_Y) { engineKey("`", true); engineKey("`", false); } if (h & (KEY_DUP | KEY_CPAD_UP)) engineScroll(-7); if (h & (KEY_DDOWN | KEY_CPAD_DOWN)) engineScroll(7);
     if (h & KEY_TOUCH) { touchPosition t; hidTouchRead(&t); float x = t.px + 40, y = t.py + 240; if (!touching) engineTouch(0, x, y); else if (x != lx || y != ly) engineTouch(1, x, y); lx = x; ly = y; touching = true; } else if (touching) { touching = false; engineTouch(2, lx, ly); }
