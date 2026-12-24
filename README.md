@@ -4,7 +4,7 @@
 
 An unofficial Tamaweb port for the Nintendo 3DS
 
-[Download](https://github.com/deathbygin/tamaweb-3ds/releases) | [Report an issue](https://github.com/deathbygin/tamaweb-3ds/issues) | [Tamaweb](https://tamawebgame.github.io) | [My projects](https://dbgdungeon.com) | [Ko-fi](https://ko-fi.com/deathbygin)
+[Download](https://github.com/deathbygin/tamaweb-3ds/releases) | [Report an issue](https://github.com/deathbygin/tamaweb-3ds/issues) | [Tamaweb](https://tamawebgame.github.io) | [My projects](https://dbgdungeon.com)
 
 <img src="docs/home.png" width="520" alt="A pet at home on a New Nintendo 3DS XL">
 
@@ -61,8 +61,12 @@ Your save is kept in the 3ds/Tamaweb folder on the SD card. To bring over a pet 
 
 Found a bug or have a suggestion? Please post it on the [Issues page](https://github.com/deathbygin/tamaweb-3ds/issues). For bugs, include your console model, what you were doing when it happened, and a photo if you can. Please do not report problems with this port to the Tamaweb developer.
 
+## Permission
+
+SamanDev gave written permission to publish this port with the Tamaweb name, logo, artwork and sounds. Personal details are covered in the [screenshot of the emails](docs/permission.png). The permission is for this port, so please ask SamanDev before using them in a project of your own.
+
 ## Disclaimer
 
 This project was created using AI-assistance. Do not post this code anywhere that AI-generated code is not allowed. This project is not an official Tamaweb release and is not affiliated with SamanDev. Use it at your own risk.
 
-Tamaweb, its name, logo, artwork and sounds belong to SamanDev and its contributors. The game code is shared under [CC BY-NC-SA 4.0](LICENSE), and so are the changes made for this port. See the [Tamaweb terms of use](https://github.com/autosam/Tamaweb/blob/main/TERMS_OF_USE.md) for everything else. Build steps are in [tamaweb-3ds/README.md](tamaweb-3ds/README.md).
+Tamaweb, its name, logo, artwork and sounds belong to SamanDev and its contributors, and are used here with permission. The game code is shared under [CC BY-NC-SA 4.0](LICENSE), and so are the changes made for this port. See the [Tamaweb terms of use](https://github.com/autosam/Tamaweb/blob/main/TERMS_OF_USE.md) for everything else. Build steps are in [tamaweb-3ds/README.md](tamaweb-3ds/README.md).
