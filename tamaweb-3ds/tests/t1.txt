@@ -1,0 +1,28 @@
+wait 1500
+file tests/seed.js
+wait 2500
+shot a0
+eval document.querySelectorAll('.screen-wrapper .display').length+' '+App.pet.state
+file tests/rng.js
+eval App.handlers.open_main_menu()
+wait 1500
+shot a1
+eval App.closeAllDisplays();App.handlers.open_care_menu()
+wait 1500
+shot a2
+eval App.closeAllDisplays();App.handlers.open_settings()
+wait 1500
+shot a3
+eval App.closeAllDisplays();App.handlers.open_stats()
+wait 1500
+shot a4
+eval App.closeAllDisplays();App.handlers.open_food_list({buyMode:true})
+wait 1500
+shot a5
+eval App.closeAllDisplays();App.handlers.open_stuff_menu()
+wait 1500
+shot a6
+eval App.closeAllDisplays();App.handlers.open_credits()
+wait 1500
+shot a7
+stats

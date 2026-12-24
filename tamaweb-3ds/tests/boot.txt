@@ -1,0 +1,10 @@
+wait 300
+shot b0
+wait 3000
+shot b1
+wait 6000
+shot b2
+eval App.pet ? JSON.stringify(App.petDefinition.name)+' '+App.petDefinition.sprite : 'no pet'
+stats
+wait 2000
+stats

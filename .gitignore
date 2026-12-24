@@ -1,0 +1,6 @@
+/.claude/
+/tamaweb-3ds/build/
+/tamaweb-3ds/concepts/
+/tamaweb-3ds/romfs/
+/tamaweb-3ds/vendor/*.zip
+__pycache__/

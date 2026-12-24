@@ -1,0 +1,14 @@
+/* Two-screen layout. The page is 400x480: y 0-240 is the top screen, y 240-480 / x 40-360 the touch screen.
+   The game screen is as large as the touch screen allows. The shell keeps its original proportions around
+   it, so the touch screen crops it to the strips beside the game; its three buttons fall outside and are on
+   the console's own buttons. The top screen shows just the backdrop for now. */
+.root { display: block; height: 480px; width: 400px; position: relative; overflow: hidden; }
+/* The game screen fills the full height of the touch screen: 192px laid out, scaled to 240. */
+.graphics-wrapper { position: absolute; left: 104px; top: 264px; width: 192px; scale: 1.25; outline: none; border-radius: 0; }
+/* 320x400 with the game screen in its centre, as in the original, at the same 1.25 scale. */
+.dom-shell { left: 40px; top: 160px; scale: 1.25; filter: none; pointer-events: none; -tw-gpu: 3; }
+.dom-shell > * { pointer-events: auto; }
+.bg-pattern, .overlay-container { -tw-gpu: 1; }
+.graphics-canvas { -tw-gpu: 2; }
+.loading-text { justify-content: flex-start; padding-top: 68px; box-sizing: border-box; z-index: 99999; }
+.loading-spinner { bottom: 100px; }

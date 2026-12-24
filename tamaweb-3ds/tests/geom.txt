@@ -1,0 +1,9 @@
+wait 1500
+file tests/seed.js
+wait 2500
+eval globalThis.__geomSrc=async()=>__native.read("../../tests/geom.js")
+file tests/shots.js
+file tests/rng.js
+eval __all().then(o=>{for(const k in o)console.log("@@"+k+"\n"+o[k])});1
+wait 80000
+stats

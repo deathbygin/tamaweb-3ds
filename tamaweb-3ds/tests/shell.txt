@@ -1,0 +1,26 @@
+wait 5000
+eval App.closeAllDisplays();App.setScene(App.scene.home);0
+wait 2500
+shot h0
+stats
+eval App.closeAllDisplays();App.setShellBackground("resources/img/ui/shell_background_19.png");0
+wait 500
+shot h1
+eval App.setShellBackground("resources/img/ui/shell_background_11.png");App.settings.shellShape=5;App.applySettings();0
+wait 500
+shot h2
+eval App.settings.shellShape=1;App.settings.shellAdditionalSize=-0.2;App.applySettings();0
+wait 500
+shot h3
+eval App.settings.shellShape=6;App.settings.shellAdditionalSize=0;App.settings.screenSize=0.8;App.applySettings();0
+wait 500
+shot h4
+eval App.settings.screenSize=1;App.setShellBackground("resources/img/ui/shell_background_13.png");App.applySettings();App.handlers.open_main_menu();0
+wait 1000
+shot h5
+eval App.settings.displayShell=false;App.applySettings();0
+wait 500
+shot h6
+eval App.settings.displayShell=true;App.applySettings();App.closeAllDisplays();0
+wait 500
+shot h7

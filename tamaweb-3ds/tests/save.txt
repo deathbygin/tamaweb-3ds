@@ -1,0 +1,30 @@
+wait 1500
+file tests/seed.js
+wait 3000
+eval delete App.temp.x; App.exportSaveCode();1
+wait 1500
+shot s0
+eval App.closeAllDisplays();App.pet.stats.gold=777;__exit();1
+wait 200
+eval location.reload()
+wait 3000
+eval [App.pet.stats.gold,App.petDefinition.name,App.petDefinition.friends.length,App.userName].join()
+eval App.closeAllDisplays();App.displayList([{name:'<input type="color" id="cc" value="#ff0000">'}]);document.querySelector('#cc').click();1
+wait 800
+shot s1
+eval App.closeAllDisplays();const _l=App.displayList([{name:'<label class="custom-file-upload"><input id="shell-image-file" type="file"></input>Browse</label>'}]);App.handleFileLoad(_l.querySelector("#shell-image-file"),"readAsDataURL",async d=>{globalThis.__d=await downscaleImage(d,768,768,.5);});_l.querySelector('input').click();1
+wait 800
+shot s2
+click shell.png
+wait 800
+eval String(globalThis.__d).slice(0,40)+' '+String(globalThis.__d).length
+eval App.closeAllDisplays();App.handlers.open_settings();1
+wait 500
+click mods
+wait 500
+eval document.querySelector('#mod-file').click();1
+wait 500
+click save.tws
+wait 4000
+eval App.mods.length+' '+App.mods[0]?.name+' '+App.petDefinition.name
+stats

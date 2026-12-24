@@ -1,0 +1,19 @@
+wait 5000
+file seed.js
+wait 6000
+eval App.closeAllDisplays();App.setScene(App.scene.home);0
+wait 7000
+shot s0
+eval App.handlers.open_main_menu();0
+wait 5000
+shot s1
+eval App.closeAllDisplays();App.setShellBackground("resources/img/ui/shell_background_19.png");0
+wait 5000
+shot s2
+tap 50 360
+wait 500
+tap 340 360
+wait 1000
+eval App.closeAllDisplays();App.handlers.open_food_list?.();0
+wait 4000
+shot s3

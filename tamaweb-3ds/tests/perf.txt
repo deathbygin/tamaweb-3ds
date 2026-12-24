@@ -1,0 +1,10 @@
+wait 5000
+file seed.js
+wait 9000
+eval App.closeAllDisplays();"home"
+wait 12000
+shot p0
+eval App.handlers.open_main_menu();"menu"
+wait 6000
+eval App.closeAllDisplays();App.handlers.open_food_list({buyMode:true});"food"
+wait 6000
